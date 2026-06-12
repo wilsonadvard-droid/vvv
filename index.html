@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Auto Care | Premium Multi-Bay Booking & Live Automation Engine</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0284c7', // Professional Cobalt Blue
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#0f172a',
+                        },
+                        accent: {
+                            500: '#0d9488', // Teal accent for trust & confirmation
+                            600: '#0f766e',
+                        },
+                        neutral: {
+                            950: '#030712', // Pure deep onyx slate
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'pulse-glow': 'pulseGlow 2.5s infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.02)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .text-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0284c7;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0369a1;
+        }
+        /* Ambient video background overlay */
+        .video-background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            overflow: hidden;
+        }
+        .video-background-container video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(3, 7, 18, 0.95), rgba(15, 23, 42, 0.98));
+            backdrop-filter: blur(12px);
+        }
+        /* Seamless slider marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 25s linear infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen flex flex-col justify-between relative">
+
+    <div class="video-background-container">
+        <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=1200">
+            <source src="https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c054e0b9b3ddd110a116813bf6b04da1&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Top Corporate Info Bar -->
+    <div class="bg-slate-950/90 text-slate-400 text-xs py-2.5 border-b border-slate-800/80 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-5">
+                <span><i class="fa-solid fa-phone text-brand-400 mr-2"></i>(555) 123-4567</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock text-brand-400 mr-2"></i>Mon - Sat: 8:00 AM - 6:00 PM</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-brand-400 mr-2"></i>104 Speed Way, Motor City</span>
+                <span class="text-brand-400 font-semibold flex items-center gap-1.5 bg-brand-500/10 px-3 py-0.5 rounded-full border border-brand-500/20 text-[11px]">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Bays Open &amp; Online
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="bg-gradient-to-br from-brand-500 to-accent-500 text-white p-2.5 rounded-xl shadow-lg shadow-brand-500/20 group-hover:from-brand-600 group-hover:to-accent-600 transition duration-300 transform group-hover:scale-105">
+                    <i class="fa-solid fa-screwdriver-wrench text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black text-heading uppercase tracking-wider text-white">APEX<span class="text-brand-400">AUTO</span></span>
+                    <span class="block text-[9px] text-slate-400 font-medium tracking-widest uppercase">Automotive Intelligence</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-wider">
+                <a href="#" class="text-white hover:text-brand-400 transition duration-200">Home</a>
+                <a href="#services" class="text-slate-300 hover:text-brand-400 transition duration-200">Services Directory</a>
+                <a href="#estimator" class="text-slate-300 hover:text-brand-400 transition duration-200">Pricing Matrix</a>
+                <a href="#automation-hub" class="text-slate-300 hover:text-brand-400 transition duration-200 flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span> Pipeline Hub
+                </a>
+                <a href="#faq" class="text-slate-300 hover:text-brand-400 transition duration-200">FAQs</a>
+            </nav>
+
+            <!-- CTA Actions -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="#estimator" class="text-[11px] text-brand-400 font-bold tracking-wider uppercase border border-brand-500/30 px-4 py-2.5 rounded-lg hover:bg-brand-500/10 transition-all">
+                    Custom Estimator
+                </a>
+                <button onclick="openBookingWizard()" class="text-[11px] bg-gradient-to-r from-brand-500 to-accent-500 hover:from-brand-600 hover:to-accent-600 text-white font-extrabold tracking-wider uppercase px-5 py-2.5 rounded-lg shadow-lg shadow-brand-500/10 hover:shadow-brand-500/30 transition transform active:scale-95">
+                    <i class="fa-solid fa-calendar-check mr-1.5"></i> Book Appointment
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-300 hover:text-brand-400 focus:outline-none" aria-label="Toggle Menu">
+                <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-lg transition-all duration-300">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#" onclick="toggleMobileMenu()" class="block text-sm font-semibold tracking-wider uppercase text-white hover:text-brand-400 py-1">Home</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="block text-sm font-semibold tracking-wider uppercase text-slate-300 hover:text-brand-400 py-1">Services Directory</a>
+                <a href="#estimator" onclick="toggleMobileMenu()" class="block text-sm font-semibold tracking-wider uppercase text-slate-300 hover:text-brand-400 py-1">Pricing Matrix</a>
+                <a href="#automation-hub" onclick="toggleMobileMenu()" class="block text-sm font-semibold tracking-wider uppercase text-slate-300 hover:text-brand-400 py-1">Pipeline Hub</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="block text-sm font-semibold tracking-wider uppercase text-slate-300 hover:text-brand-400 py-1">FAQs</a>
+                <div class="pt-4 border-t border-slate-800/80">
+                    <button onclick="toggleMobileMenu(); openBookingWizard();" class="w-full text-center text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-brand-500 to-accent-500 text-white py-3 rounded-lg shadow-lg">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section class="relative py-20 lg:py-28 overflow-hidden">
+            <div class="absolute -top-40 right-10 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute -bottom-40 -left-10 w-[500px] h-[500px] bg-slate-800/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-brand-500/10 border border-brand-500/20 px-4 py-1.5 rounded-full text-brand-300 text-xs font-semibold uppercase tracking-wider">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+                        </span>
+                        Corporate Auto Care &amp; WhatsApp Integration
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-heading tracking-tight text-white leading-tight">
+                        Precision Workshop Booking &amp; <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-400 relative inline-block">Professional Care
+                            <span class="absolute left-0 bottom-1 w-full h-1 bg-brand-500/20 rounded-full"></span>
+                        </span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Treat your luxury or standard vehicle to master-class mechanical repair and performance remapping. Secure active diagnostics bays instantly with zero online fees, and auto-dispatch confirmation receipts straight to your WhatsApp!
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <button onclick="openBookingWizard()" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-brand-500 to-accent-500 hover:from-brand-600 hover:to-accent-600 text-white font-black text-xs tracking-wider uppercase rounded-lg shadow-xl shadow-brand-500/10 hover:shadow-brand-500/20 transition duration-300 transform active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-days"></i> Book Free Reservation
+                        </button>
+                        <a href="#estimator" class="w-full sm:w-auto px-8 py-3.5 border border-slate-700 bg-slate-900/40 hover:bg-slate-800/40 hover:border-slate-600 text-white font-semibold text-xs tracking-wider uppercase rounded-lg transition flex items-center justify-center gap-2 backdrop-blur-sm">
+                            <i class="fa-solid fa-sliders text-brand-400"></i> Configure Cost
+                        </a>
+                    </div>
+
+                    <!-- Stat Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-extrabold text-white text-heading">15k+</span>
+                            <span class="text-[11px] text-slate-400">German &amp; Domestic Cars</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-extrabold text-white text-heading">100%</span>
+                            <span class="text-[11px] text-slate-400">No Online Card Risk</span>
+                        </div>
+                        <div>
+                            <span class="block text-xl sm:text-2xl font-extrabold text-white text-heading">&lt; 2 Mins</span>
+                            <span class="text-[11px] text-slate-400">Instant Confirmation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-transparent rounded-2xl transform rotate-1 scale-105 pointer-events-none"></div>
+                        
+                        <div class="relative bg-slate-900/90 border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl backdrop-blur-md">
+                            <!-- Live SMS Preview Device -->
+                            <div class="bg-slate-950/80 border-b border-slate-800/80 p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] font-bold text-brand-400 flex items-center gap-2 uppercase tracking-widest">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Gateway: Operational
+                                    </span>
+                                    <span class="text-[9px] text-slate-500 uppercase tracking-widest font-mono">Live Sync</span>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex items-start gap-2.5 text-xs">
+                                    <div class="bg-brand-500/10 text-brand-400 p-2.5 rounded-lg text-sm shrink-0">
+                                        <i class="fa-solid fa-message"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-white block mb-0.5 text-[11px]">Simulated Carrier Message</span>
+                                        <p class="text-slate-400 italic text-[10px]" id="demoSmsText">"Apex Auto Care: Your free diagnostics check-in reservation has been successfully scheduled! Pay in-person."</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 space-y-4">
+                                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest text-heading flex items-center justify-between">
+                                    <span>Active Workshop Bays</span>
+                                    <span class="text-[10px] text-slate-500">Live Load</span>
+                                </h3>
+                                
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between text-xs bg-slate-950/80 p-3 rounded-lg border border-slate-850 hover:border-brand-500/20 transition">
+                                        <div class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-wrench text-brand-400"></i>
+                                            <span class="font-semibold text-white">Diagnostics Bay 1</span>
+                                        </div>
+                                        <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full font-bold text-[9px] uppercase border border-emerald-500/20">Open</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs bg-slate-950/80 p-3 rounded-lg border border-slate-850 hover:border-brand-500/20 transition">
+                                        <div class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-gauge-high text-brand-400"></i>
+                                            <span class="font-semibold text-white">ECU Tuning Bay 2</span>
+                                        </div>
+                                        <span class="px-2 py-0.5 bg-sky-500/10 text-sky-400 rounded-full font-bold text-[9px] uppercase border border-sky-500/20">Active</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs bg-slate-950/80 p-3 rounded-lg border border-slate-850 opacity-60">
+                                        <div class="flex items-center gap-2.5">
+                                            <i class="fa-solid fa-car-tunnel text-slate-500"></i>
+                                            <span class="font-semibold text-slate-400">Suspension Bay 3</span>
+                                        </div>
+                                        <span class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded-full font-bold text-[9px] uppercase">Fully Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-950/90 border-y border-slate-800/80 py-5 overflow-hidden relative z-10 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 mb-2">
+                <span class="text-slate-500 text-[9px] uppercase tracking-widest font-bold text-center block">Authorized Specialists for Premium Marques</span>
+            </div>
+            <div class="marquee-container relative">
+                <div class="marquee-content gap-12 sm:gap-20 text-slate-400 text-xs font-semibold uppercase tracking-widest">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-circle-nodes text-brand-400"></i> PORSCHE DIAGNOSTICS</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-gears text-brand-400"></i> BMW PERFORMANCE</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-bolt text-brand-400"></i> AUDI SPORT TUNING</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-brand-400"></i> MERCEDES-BENZ SERVICE</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-gauge text-brand-400"></i> TESLA MODULAR REPAIR</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-car text-brand-400"></i> TOYOTA RACING STAGE 2</span>
+                    <!-- Duplicate for loop -->
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-circle-nodes text-brand-400"></i> PORSCHE DIAGNOSTICS</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-gears text-brand-400"></i> BMW PERFORMANCE</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-bolt text-brand-400"></i> AUDI SPORT TUNING</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-brand-400"></i> MERCEDES-BENZ SERVICE</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-gauge text-brand-400"></i> TESLA MODULAR REPAIR</span>
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-car text-brand-400"></i> TOYOTA RACING STAGE 2</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-900/20 border-b border-slate-800/50 py-12 backdrop-blur-sm relative z-10">
+            <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="flex gap-4 items-start bg-slate-900/60 p-5 rounded-xl border border-slate-800 hover:border-brand-500/20 transition-all duration-300">
+                    <div class="bg-slate-950 text-brand-400 p-3 rounded-lg border border-slate-800 text-lg shrink-0">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">Frictionless Engine</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">Book actual mechanic bays on specific times without entering financial details.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flex gap-4 items-start bg-slate-900/60 p-5 rounded-xl border border-slate-800 hover:border-brand-500/20 transition-all duration-300">
+                    <div class="bg-slate-950 text-accent-400 p-3 rounded-lg border border-slate-800 text-lg shrink-0">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">Zero Financial Risk</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">Completely skip credit cards online. All transactions are securely handled post-service.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flex gap-4 items-start bg-slate-900/60 p-5 rounded-xl border border-slate-800 hover:border-brand-500/20 transition-all duration-300">
+                    <div class="bg-slate-950 text-brand-400 p-3 rounded-lg border border-slate-800 text-lg shrink-0">
+                        <i class="fa-solid fa-comment-sms"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">Real-Time SMS Preview</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">Instantly review dynamic notification structures automatically generated by our servers.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="flex gap-4 items-start bg-slate-900/60 p-5 rounded-xl border border-slate-800 hover:border-brand-500/20 transition-all duration-300">
+                    <div class="bg-slate-950 text-accent-400 p-3 rounded-lg border border-slate-800 text-lg shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">WhatsApp Transfer</h4>
+                        <p class="text-slate-400 text-xs leading-relaxed">Direct message templates automatically compiled with booking details ready for WhatsApp dispatch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                <span class="text-brand-400 text-xs font-bold tracking-widest uppercase">Professional Fleet Directory</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white text-heading tracking-tight">Technical Diagnostics &amp; Care Portfolio</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">Explore our specialized services. Select any service to directly auto-populate our custom booking engine.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterServices('all')" class="service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-brand-500 text-white shadow-lg shadow-brand-500/10" id="filter-all">
+                    All Services
+                </button>
+                <button onclick="filterServices('maintenance')" class="service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300" id="filter-maintenance">
+                    Maintenance
+                </button>
+                <button onclick="filterServices('repair')" class="service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300" id="filter-repair">
+                    Repair &amp; Adjustments
+                </button>
+                <button onclick="filterServices('performance')" class="service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300" id="filter-performance">
+                    Performance Remapping
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="servicesGrid">
+                
+                <!-- Card 1 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="maintenance">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=600" alt="Synthetic Oil Change" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-brand-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Maintenance</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 30 Mins</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bays 1 &amp; 3</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Premium Synthetic Oil Change</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Full OEM oil filter replacement and clean synthetic fluid replacement. Multi-point safety scan included.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$49.95</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Premium Synthetic Oil Change', 49.95)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="repair">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=600" alt="Brake Pad Replacement" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Repair</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 1.5 Hours</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bay 3</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Brake Rotor &amp; Ceramic Pad Service</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Full premium ceramic pad upgrades, custom track calibration, and high-temperature pressure testing.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$129.95</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Brake Rotor & Pad Service', 129.95)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="performance">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&q=80&w=600" alt="ECU tuning" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-sky-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Performance</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 2.0 Hours</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bay 2 Only</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Stage 1 OBD ECU Performance Tuning</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Dynamic engine logic remapping to optimize fuel-to-boost curves, power curve lines, and transmission logic.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$199.95</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Stage 1 ECU Performance Tuning', 199.95)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="maintenance">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&q=80&w=600" alt="Diagnostics" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-brand-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Maintenance</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 45 Mins</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bays 1 &amp; 2</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Multi-Point Digital System Scan</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">In-depth vehicle architecture evaluation. Full OBD error code analysis and mechanical health report.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$89.00</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Multi-Point Digital Scan', 89.00)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="repair">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=600" alt="AC recharge" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Repair</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 1.0 Hour</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bays 1 &amp; 3</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Climate Control AC Recharge</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Full system pressure evacuation and eco-safe refrigerant charging. Micro-leak tracking protocol applied.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$99.95</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Climate Control AC Recharge', 99.95)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="service-card bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group" data-category="performance">
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&q=80&w=600" alt="Suspension wheel align" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-sky-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded tracking-wider">Performance</span>
+                    </div>
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-[10px]"><i class="fa-regular fa-clock mr-1 text-brand-400"></i> 1.5 Hours</span>
+                            <span class="text-brand-400 text-[10px] font-bold font-mono">Bay 3</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2 group-hover:text-brand-400 transition">Laser-Guided Steering &amp; Track Alignment</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">Highly precise mechanical alignment adjustments mapped dynamically to OEM performance handling sheets.</p>
+                    </div>
+                    <div class="p-5 pt-0 border-t border-slate-850 mt-auto flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-black text-white">$149.95</span>
+                            <span class="block text-[9px] text-slate-500">Pay at counter</span>
+                        </div>
+                        <button onclick="startWizardWithService('Laser Alignment Service', 149.95)" class="text-[11px] bg-slate-950 hover:bg-brand-500 text-white hover:text-white font-bold tracking-wider uppercase px-4 py-2 rounded-lg border border-slate-800 hover:border-brand-500 transition duration-300">
+                            Reserve Free
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="estimator" class="bg-slate-950/70 py-20 border-y border-slate-800/80 backdrop-blur-md relative z-10">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-brand-400 text-xs font-bold tracking-widest uppercase">Pricing Matrix</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white text-heading tracking-tight">Interactive Cost Matrix Configurator</h2>
+                        <p class="text-slate-300 leading-relaxed text-xs sm:text-sm">
+                            Configure your custom quote in real-time. Choose your car platform, select active services, toggle essential care upgrades, and view estimates instantly without sending any payments.
+                        </p>
+                        
+                        <div class="space-y-4 pt-4 border-t border-slate-900">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-brand-500/10 text-brand-400 h-9 w-9 rounded-lg flex items-center justify-center font-extrabold text-xs border border-brand-500/20 shrink-0">FREE</div>
+                                <p class="text-xs text-slate-300">Reserving workshop time-slots is completely free. Payment occurs safely after the job.</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="bg-accent-500/10 text-accent-400 h-9 w-9 rounded-lg flex items-center justify-center font-extrabold text-xs border border-accent-500/20 shrink-0">API</div>
+                                <p class="text-xs text-slate-300">Your configuration can automatically dispatch straight to your WhatsApp as a clear checklist.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Form -->
+                    <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+                        <div class="absolute -top-3 right-6 bg-gradient-to-r from-brand-500 to-accent-500 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                            No Payment Required
+                        </div>
+                        
+                        <h3 class="text-base font-bold text-white text-heading mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-brand-400"></i> Estimate Configuration
+                        </h3>
+
+                        <form id="estimatorForm" class="space-y-5" oninput="calculateRealtimeEstimate()">
+                            <!-- Step 1: Vehicle Footprint -->
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-3">1. Select Vehicle Blueprint</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" value="sedan" checked class="sr-only peer">
+                                        <div class="border border-slate-800 bg-slate-950/80 p-3 rounded-xl text-center peer-checked:border-brand-500 peer-checked:bg-brand-500/15 hover:border-slate-700 transition duration-200">
+                                            <i class="fa-solid fa-car text-lg mb-1 text-slate-400 peer-checked:text-brand-400"></i>
+                                            <span class="block text-[11px] font-bold text-white">Sedan</span>
+                                            <span class="text-[9px] text-slate-500">+$0 Base</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" value="suv" class="sr-only peer">
+                                        <div class="border border-slate-800 bg-slate-950/80 p-3 rounded-xl text-center peer-checked:border-brand-500 peer-checked:bg-brand-500/15 hover:border-slate-700 transition duration-200">
+                                            <i class="fa-solid fa-truck-pickup text-lg mb-1 text-slate-400 peer-checked:text-brand-400"></i>
+                                            <span class="block text-[11px] font-bold text-white">SUV</span>
+                                            <span class="text-[9px] text-slate-500">+$20 Base</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" value="truck" class="sr-only peer">
+                                        <div class="border border-slate-800 bg-slate-950/80 p-3 rounded-xl text-center peer-checked:border-brand-500 peer-checked:bg-brand-500/15 hover:border-slate-700 transition duration-200">
+                                            <i class="fa-solid fa-truck text-lg mb-1 text-slate-400 peer-checked:text-brand-400"></i>
+                                            <span class="block text-[11px] font-bold text-white">Truck</span>
+                                            <span class="text-[9px] text-slate-500">+$30 Base</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" value="luxury" class="sr-only peer">
+                                        <div class="border border-slate-800 bg-slate-950/80 p-3 rounded-xl text-center peer-checked:border-brand-500 peer-checked:bg-brand-500/15 hover:border-slate-700 transition duration-200">
+                                            <i class="fa-solid fa-crown text-lg mb-1 text-slate-400 peer-checked:text-brand-400"></i>
+                                            <span class="block text-[11px] font-bold text-white">Luxury</span>
+                                            <span class="text-[9px] text-slate-500">+$50 Base</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Main Service -->
+                            <div>
+                                <label for="estimatorService" class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">2. Select Mechanical Service</label>
+                                <select id="estimatorService" name="service" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brand-500">
+                                    <option value="49.95" data-name="Premium Oil Change">Premium Oil Change ($49.95)</option>
+                                    <option value="129.95" data-name="Ceramic Brake Pads">Brake Pads &amp; Rotors ($129.95)</option>
+                                    <option value="199.95" data-name="OBD ECU Tuning">Stage 1 Performance Tuning ($199.95)</option>
+                                    <option value="89.00" data-name="OBD Diagnostics Scan">Comprehensive OBD Diagnostic Scan ($89.00)</option>
+                                    <option value="99.95" data-name="AC Climate Recharge">Climate Control AC System Recharge ($99.95)</option>
+                                    <option value="149.95" data-name="Precision Steering Align">Laser Steering Tracking Alignment ($149.95)</option>
+                                </select>
+                            </div>
+
+                            <!-- Step 3: Upgrades -->
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-3">3. Enhance with Pro Care Add-ons</label>
+                                <div class="grid sm:grid-cols-2 gap-2.5">
+                                    <label class="flex items-center gap-3 p-3 bg-slate-950 border border-slate-850 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                                        <input type="checkbox" name="addons" value="25.00" class="rounded text-brand-500 focus:ring-brand-500 accent-brand-500 h-4 w-4">
+                                        <div>
+                                            <span class="block text-[11px] font-bold text-white">Rotate &amp; Balance Wheels</span>
+                                            <span class="text-[9px] text-slate-500">+$25.00</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3 bg-slate-950 border border-slate-850 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                                        <input type="checkbox" name="addons" value="20.00" class="rounded text-brand-500 focus:ring-brand-500 accent-brand-500 h-4 w-4">
+                                        <div>
+                                            <span class="block text-[11px] font-bold text-white">OEM Silicone Wipers</span>
+                                            <span class="text-[9px] text-slate-500">+$20.00</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3 bg-slate-950 border border-slate-850 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                                        <input type="checkbox" name="addons" value="15.00" class="rounded text-brand-500 focus:ring-brand-500 accent-brand-500 h-4 w-4">
+                                        <div>
+                                            <span class="block text-[11px] font-bold text-white">Carbon Cabin Filter</span>
+                                            <span class="text-[9px] text-slate-500">+$15.00</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3 bg-slate-950 border border-slate-850 rounded-xl cursor-pointer hover:border-slate-700 transition">
+                                        <input type="checkbox" name="addons" value="35.00" class="rounded text-brand-500 focus:ring-brand-500 accent-brand-500 h-4 w-4">
+                                        <div>
+                                            <span class="block text-[11px] font-bold text-white">Digital Battery Load Test</span>
+                                            <span class="text-[9px] text-slate-500">+$35.00</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Cost Output Block -->
+                        <div class="mt-6 bg-slate-950 border border-slate-800 p-5 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="space-y-1 w-full sm:w-auto">
+                                <span class="text-[9px] text-brand-400 font-bold uppercase tracking-widest block">Est. Invoice Total</span>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl sm:text-3xl font-black text-white text-heading" id="estTotal">$49.95</span>
+                                </div>
+                                <div class="text-[10px] text-slate-400">
+                                    <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Pay <strong>$0.00</strong> online today.
+                                </div>
+                            </div>
+                            <button onclick="bookEstimatedServices()" class="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-brand-500 to-accent-500 hover:from-brand-600 hover:to-accent-600 text-white font-extrabold text-xs tracking-widest uppercase rounded-lg transition flex items-center justify-center gap-2 shadow-lg">
+                                Reserve Slot Now <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="automation-hub" class="py-20 max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                <div class="inline-flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/20 px-4 py-1 rounded-full text-brand-300 text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-network-wired"></i> Integration &amp; JSON Console
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white text-heading tracking-tight">Enterprise Webhook Hub</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">Our booking systems sync seamlessly with modern workflow APIs. Configure test endpoints, select carrier behaviors, and view live JSON payloads.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Automation controls -->
+                <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 p-5 rounded-xl space-y-5">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i class="fa-solid fa-sliders text-brand-400"></i> Sync Settings
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-slate-950/80 rounded-xl border border-slate-850">
+                            <div>
+                                <span class="text-xs font-bold text-white block">API / Zapier Dispatch</span>
+                                <span class="text-[10px] text-slate-500">Trigger standard Webhook objects</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="zapierToggle" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:bg-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-500 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-slate-950/80 rounded-xl border border-slate-850">
+                            <div>
+                                <span class="text-xs font-bold text-white block">Google Calendar Allocator</span>
+                                <span class="text-[10px] text-slate-500">Auto-lock active workshop schedules</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="calendarToggle" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:bg-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-500 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-slate-950/80 rounded-xl border border-slate-850">
+                            <div>
+                                <span class="text-xs font-bold text-white block">Automated Reminders</span>
+                                <span class="text-[10px] text-slate-500">Dispatch dynamic SMS structures</span>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="smsToggle" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:bg-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-500 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest">Test Webhook Target URL</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="webhookUrlInput" class="bg-slate-950 border border-slate-850 text-xs rounded-lg px-3 py-2.5 flex-grow text-slate-300 font-mono focus:outline-none focus:border-brand-500" value="https://api.apexauto.com/v1/booking/webhook">
+                            <button onclick="testWebhookEndpoint()" class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-4 rounded-lg transition">Ping</button>
+                        </div>
+                        <span class="text-[9px] text-slate-500 block leading-normal">Simulate actual network requests inside our console engine to verify API structures.</span>
+                    </div>
+                </div>
+
+                <!-- Live Log Terminal Monitor -->
+                <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden flex flex-col h-full min-h-[380px] justify-between">
+                    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800/80 flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span class="text-[9px] font-bold tracking-widest uppercase text-slate-300">Live API Dispatch Monitor</span>
+                        </div>
+                        <button onclick="clearConsoleLog()" class="text-[9px] text-slate-500 hover:text-slate-300 uppercase font-semibold">Reset logs</button>
+                    </div>
+
+                    <div class="p-4 flex-grow font-mono text-[10px] overflow-y-auto max-h-[300px] bg-slate-950 text-emerald-400 space-y-3" id="consoleOutput">
+                        <div>
+                            <span class="text-slate-500">[2026-06-12 15:38:00]</span> <span class="text-brand-300 font-bold">SYSTEM:</span> System handshake established. Active buffers ready...<br>
+                            <span class="text-slate-500">[2026-06-12 15:38:01]</span> <span class="text-emerald-400 font-bold">PIPELINE:</span> Awaiting checkout actions. No payments needed.
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 px-4 py-3 border-t border-slate-850 flex items-center justify-between text-xs text-slate-400">
+                        <span>Terminal State: <strong class="text-white uppercase font-bold" id="latestActionText">Ready</strong></span>
+                        <span class="text-[9px] bg-brand-500/15 text-brand-300 border border-brand-500/20 rounded px-2 py-0.5 font-mono">Engine v2.9</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 max-w-3xl mx-auto px-4 relative z-10">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-brand-400 text-xs font-bold tracking-widest uppercase">Answers Hub</span>
+                <h2 class="text-2xl font-black text-white text-heading">Booking &amp; Checkout FAQs</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">Important guidelines detailing our free online booking workflow and WhatsApp dispatch pipeline.</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ 1 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden transition">
+                    <button onclick="toggleFAQ(1)" class="w-full flex justify-between items-center p-4 text-left text-white focus:outline-none hover:bg-slate-800/40">
+                        <span class="font-bold text-xs sm:text-sm">Is any payment required during online booking?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden border-t border-slate-800 bg-slate-950/40 text-slate-400 text-xs p-4 leading-relaxed">
+                        No! We have made online bookings completely free and frictionless. You secure actual garage bays and mechanic time without entering any credit cards or paying digital fees. Payment is only completed safely at the front desk after the service is done.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden transition">
+                    <button onclick="toggleFAQ(2)" class="w-full flex justify-between items-center p-4 text-left text-white focus:outline-none hover:bg-slate-800/40">
+                        <span class="font-bold text-xs sm:text-sm">How does the WhatsApp Receipt Transfer work?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden border-t border-slate-800 bg-slate-950/40 text-slate-400 text-xs p-4 leading-relaxed">
+                        After confirming details on the third step, the booking is instantly registered. In Step 4, we generate a perfectly formatted summary containing your name, car details, slot date, and assigned bay. Clicking the "WhatsApp Dispatcher" button opens a pre-compiled chat window directly to your target number.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden transition">
+                    <button onclick="toggleFAQ(3)" class="w-full flex justify-between items-center p-4 text-left text-white focus:outline-none hover:bg-slate-800/40">
+                        <span class="font-bold text-xs sm:text-sm">Why are specific bays assigned?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-brand-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden border-t border-slate-800 bg-slate-950/40 text-slate-400 text-xs p-4 leading-relaxed">
+                        To maintain extreme workshop efficiency. Each bay is outfitted with specific professional equipment: Diagnostics Station (Bay 1) handles OBD Scanners, ECU Tuning Rig (Bay 2) handles remapping, and Tire Tracker (Bay 3) handles tracking/alignment tools.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="bookingModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+            <!-- Modal Backdrop -->
+            <div class="absolute inset-0 bg-slate-950/92 backdrop-blur-md" onclick="closeBookingModal()"></div>
+
+            <!-- Modal Panel -->
+            <div class="relative bg-slate-900 border border-slate-800 max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl z-10 transform scale-95 opacity-0 transition-all duration-300 flex flex-col" id="bookingPanel">
+                
+                <!-- Modal Header -->
+                <div class="bg-slate-950 px-5 py-3.5 border-b border-slate-800 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <div class="h-8 w-8 bg-brand-500/15 text-brand-400 rounded-lg flex items-center justify-center text-sm font-bold border border-brand-500/20">
+                            <i class="fa-solid fa-calendar-check animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-white uppercase tracking-wider text-heading">Apex Core Booking</h3>
+                            <p class="text-[10px] text-slate-400">Step-by-step free reservation engine</p>
+                        </div>
+                    </div>
+                    <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white bg-slate-950 h-7 w-7 rounded-lg flex items-center justify-center border border-slate-800">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Progress indicators -->
+                <div class="bg-slate-950 border-b border-slate-850 px-5 py-2.5 flex justify-between items-center text-[9px] tracking-wider font-bold">
+                    <div class="flex items-center gap-1.5">
+                        <span id="stepBadge1" class="h-4.5 w-4.5 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px]">1</span>
+                        <span id="stepLabel1" class="text-white uppercase">Profile</span>
+                    </div>
+                    <div class="w-8 h-[1px] bg-slate-800"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="stepBadge2" class="h-4.5 w-4.5 rounded-full bg-slate-850 text-slate-400 flex items-center justify-center text-[10px]">2</span>
+                        <span id="stepLabel2" class="text-slate-500 uppercase">Schedule</span>
+                    </div>
+                    <div class="w-8 h-[1px] bg-slate-800"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="stepBadge3" class="h-4.5 w-4.5 rounded-full bg-slate-850 text-slate-400 flex items-center justify-center text-[10px]">3</span>
+                        <span id="stepLabel3" class="text-slate-500 uppercase">Review</span>
+                    </div>
+                    <div class="w-8 h-[1px] bg-slate-800"></div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="stepBadge4" class="h-4.5 w-4.5 rounded-full bg-slate-850 text-slate-400 flex items-center justify-center text-[10px]">4</span>
+                        <span id="stepLabel4" class="text-slate-500 uppercase">WhatsApp</span>
+                    </div>
+                </div>
+
+                <!-- Wizard Steps -->
+                <div class="p-5 overflow-y-auto max-h-[440px]">
+                    <form id="wizardForm" onsubmit="event.preventDefault();" class="space-y-4">
+                        
+                        <!-- STEP 1: CLIENT DETAILS -->
+                        <div id="wizardStep1" class="space-y-3.5">
+                            <h4 class="text-[10px] font-bold text-brand-400 uppercase tracking-widest"><i class="fa-solid fa-user mr-1"></i> Owner &amp; Vehicle Profile</h4>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Full Name *</label>
+                                    <input type="text" id="ownerName" required class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" placeholder="John Doe" oninput="updateSmsTemplatePreview()">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Contact Phone *</label>
+                                    <input type="tel" id="ownerPhone" required class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" placeholder="(555) 019-2834" oninput="updateSmsTemplatePreview()">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">WhatsApp Target *</label>
+                                    <div class="relative">
+                                        <div class="absolute left-3 top-2 text-xs text-slate-500 font-bold font-mono">+</div>
+                                        <input type="tel" id="ownerWhatsApp" required class="w-full bg-slate-950 border border-slate-850 rounded-lg pl-6 pr-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500 font-mono" placeholder="15551234567" oninput="updateSmsTemplatePreview()">
+                                    </div>
+                                    <span class="text-[8px] text-slate-500 mt-1 block">Country code followed by digits without spaces (e.g. 15551234567).</span>
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Target Service *</label>
+                                    <select id="wizardServiceSelect" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" onchange="updateWizardSelectedServiceCost(); updateSmsTemplatePreview();">
+                                        <option value="49.95" data-name="Premium Oil Change">Premium Oil Change ($49.95)</option>
+                                        <option value="129.95" data-name="Ceramic Brake Pads">Brake Pads &amp; Rotors ($129.95)</option>
+                                        <option value="199.95" data-name="Stage 1 ECU Tuning">ECU Custom Tuning ($199.95)</option>
+                                        <option value="89.00" data-name="OBD Diagnostics Scan">OBD Diagnostics Scan ($89.00)</option>
+                                        <option value="99.95" data-name="AC Climate Recharge">AC System Recharge ($99.95)</option>
+                                        <option value="149.95" data-name="Precision Steering Align">Steering Alignment ($149.95)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Car Model &amp; Manufacture Year *</label>
+                                <input type="text" id="vehicleDesc" required class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" placeholder="e.g. 2021 Audi S5 Sportback" oninput="updateSmsTemplatePreview()">
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: SCHEDULE & SLOT SELECTION -->
+                        <div id="wizardStep2" class="space-y-4 hidden">
+                            <h4 class="text-[10px] font-bold text-brand-400 uppercase tracking-widest"><i class="fa-solid fa-calendar mr-1"></i> Workshop Slot &amp; Bay Selection</h4>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Check-In Date *</label>
+                                    <input type="date" id="wizardDate" required class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" onchange="updateSmsTemplatePreview()">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Assigned Station *</label>
+                                    <select id="wizardBay" class="w-full bg-slate-950 border border-slate-850 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500" onchange="updateSmsTemplatePreview()">
+                                        <option value="Diagnostics Station (Bay 1)">Diagnostics Station (Bay 1)</option>
+                                        <option value="ECU Tuning Rig (Bay 2)">ECU Tuning Rig (Bay 2)</option>
+                                        <option value="Tire Tracker &amp; Alignment (Bay 3)">Tire Tracker &amp; Alignment (Bay 3)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Select Time-Slot *</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="timeSlotContainer">
+                                    <button type="button" onclick="selectTimeSlot('08:00 AM', this)" class="bg-brand-500 text-white border border-brand-500 text-[9px] py-2 rounded-lg font-bold">08:00 AM</button>
+                                    <button type="button" onclick="selectTimeSlot('09:30 AM', this)" class="bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition">09:30 AM</button>
+                                    <button type="button" onclick="selectTimeSlot('11:00 AM', this)" class="bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition">11:00 AM</button>
+                                    <button type="button" onclick="selectTimeSlot('01:30 PM', this)" class="bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition">01:30 PM</button>
+                                    <button type="button" onclick="selectTimeSlot('03:00 PM', this)" class="bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition">03:00 PM</button>
+                                    <button type="button" onclick="selectTimeSlot('04:30 PM', this)" class="bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition">04:30 PM</button>
+                                </div>
+                                <input type="hidden" id="selectedTime" value="08:00 AM">
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-comment-sms text-brand-400 text-base"></i>
+                                        <div>
+                                            <span class="text-xs font-bold text-white block">Auto Carrier SMS Notifications</span>
+                                            <span class="text-[9px] text-slate-500">Opt-in to schedule reminders</span>
+                                        </div>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="wizardSmsOptIn" checked class="sr-only peer" onchange="toggleWizardSmsPreviewDisplay()">
+                                        <div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:bg-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-500 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500"></div>
+                                    </label>
+                                </div>
+
+                                <div id="wizardSmsPreviewBox" class="bg-slate-900 border border-slate-850 p-3 rounded-lg">
+                                    <span class="text-[8px] font-bold text-brand-400 uppercase tracking-widest block mb-1"><i class="fa-solid fa-eye"></i> Dynamic Message Preview</span>
+                                    <p class="text-[10px] text-slate-400 italic" id="wizardSmsPreviewText">
+                                        "Apex Auto Care: Hi Guest, your workshop check-in has been successfully configured."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wizardStep3" class="space-y-4 hidden">
+                            <h4 class="text-[10px] font-bold text-brand-400 uppercase tracking-widest"><i class="fa-solid fa-shield-check mr-1"></i> Verify &amp; Confirm Details</h4>
+                            
+                            <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-2 text-xs">
+                                <div class="flex justify-between items-center text-slate-300">
+                                    <span>Selected Care Package:</span>
+                                    <span class="font-bold text-white" id="confirmServiceText">Premium Oil Change</span>
+                                </div>
+                                <div class="flex justify-between items-center text-slate-300">
+                                    <span>Estimated Amount Due:</span>
+                                    <span class="font-mono font-bold text-white" id="confirmTotalSum">$49.95</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t border-emerald-500/10 text-emerald-400 font-bold">
+                                    <span>Online Reservation Fee:</span>
+                                    <span>$0.00 (Free)</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 space-y-3 text-center">
+                                <div class="h-10 w-10 bg-brand-500/10 text-brand-400 rounded-full flex items-center justify-center text-base mx-auto border border-brand-500/20">
+                                    <i class="fa-solid fa-ban"></i>
+                                </div>
+                                <h5 class="text-xs font-bold text-white">No Payment Cards Required Online</h5>
+                                <p class="text-[10px] text-slate-400 leading-relaxed max-w-sm mx-auto">
+                                    We do not ask for or process any online transactions during reservation. Your booking is 100% free to lock in. Payment is completed in person only after the service is finished.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: SUCCESS & WHATSAPP REDIRECT -->
+                        <div id="wizardStep4" class="space-y-4 hidden">
+                            <div class="text-center space-y-1.5 py-2">
+                                <div class="h-12 w-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-2xl mx-auto border border-emerald-500/20">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <h4 class="text-sm font-black text-white text-heading">Workshop Slot Secured!</h4>
+                                <p class="text-[10px] text-slate-400">Your priority check-in schedule has been locked.</p>
+                            </div>
+
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-850 text-xs space-y-2 text-slate-300">
+                                <div class="flex justify-between items-center">
+                                    <span>Owner Registered:</span>
+                                    <strong class="text-white" id="receiptName">John Doe</strong>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Assigned Bay:</span>
+                                    <strong class="text-white" id="receiptBay">Diagnostics Station (Bay 1)</strong>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Schedule:</span>
+                                    <strong class="text-white" id="receiptSchedule">Today @ 08:00 AM</strong>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Payment Required Online:</span>
+                                    <strong class="text-emerald-400 font-bold">$0.00</strong>
+                                </div>
+                                <div class="flex justify-between items-center pt-2 border-t border-slate-800 text-[9px] text-slate-500">
+                                    <span>Reference ID:</span>
+                                    <span class="font-mono" id="receiptTxId">REF-28491A</span>
+                                </div>
+                            </div>
+
+                            <!-- WhatsApp Dispatch Container -->
+                            <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 space-y-3">
+                                <div class="flex items-start gap-3">
+                                    <div class="bg-emerald-500 text-slate-950 p-2 rounded-lg text-base shrink-0">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-white">Direct WhatsApp Dispatcher</h5>
+                                        <p class="text-[10px] text-slate-400 leading-normal mt-0.5">Click below to auto-open WhatsApp and send this reservation docket directly to your device line.</p>
+                                    </div>
+                                </div>
+                                <button onclick="sendBookingToWhatsApp()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-[10px] tracking-wider uppercase rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/15">
+                                    <i class="fa-brands fa-whatsapp text-xs"></i> Send Receipt via WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-950 px-5 py-3 border-t border-slate-850 flex justify-between items-center">
+                    <button type="button" id="prevBtn" onclick="navigateWizard(-1)" class="px-4 py-2 bg-slate-900 border border-slate-800 text-[9px] font-bold uppercase rounded-lg text-slate-400 hover:text-white transition invisible">
+                        Back
+                    </button>
+                    <button type="button" id="nextBtn" onclick="navigateWizard(1)" class="px-5 py-2 bg-brand-500 hover:bg-brand-600 text-white text-[9px] font-black uppercase tracking-wider rounded-lg transition shadow-lg">
+                        Continue to Bay
+                    </button>
+                    <button type="button" id="closeFinalBtn" onclick="closeBookingModal()" class="px-5 py-2 bg-slate-900 border border-slate-800 text-[9px] font-bold uppercase rounded-lg text-white hover:border-slate-750 transition hidden">
+                        Done &amp; Exit
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="successNotice" class="fixed bottom-6 right-6 z-[200] hidden max-w-sm w-full p-4 bg-slate-900 border border-emerald-500/30 rounded-xl shadow-2xl flex gap-3 items-start transform translate-y-4 opacity-0 transition-all duration-300">
+            <div class="bg-emerald-500/10 text-emerald-400 p-2 rounded-lg text-lg shrink-0">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-1">
+                <h4 class="text-xs font-bold text-white">Handshake Trigger Active</h4>
+                <p class="text-[11px] text-slate-400">Connection status established. Endpoint successfully returned 200 OK.</p>
+                <div class="pt-1.5">
+                    <button onclick="dismissSuccessNotice()" class="text-[9px] text-brand-400 font-extrabold uppercase hover:underline">Dismiss</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulated SMS Alert popups -->
+        <div id="phoneNotification" class="fixed bottom-6 left-6 z-[200] hidden max-w-xs w-full p-4 bg-slate-900 border border-brand-500/30 rounded-xl shadow-2xl flex gap-3 items-start transform translate-y-4 opacity-0 transition-all duration-300 animate-pulse-glow">
+            <div class="bg-brand-500 text-white p-2 rounded-lg text-base shrink-0">
+                <i class="fa-solid fa-message"></i>
+            </div>
+            <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-[8px] font-bold text-brand-400 uppercase tracking-widest">Carrier Dispatch</span>
+                    <span class="text-[8px] text-slate-500">Just now</span>
+                </div>
+                <h4 class="text-[11px] font-bold text-white">Apex Auto Care</h4>
+                <p class="text-[10px] text-slate-300 italic leading-normal" id="incomingSmsBody">
+                    "Apex Auto Care: Your free diagnostics reservation is locked. Check terminal output logs."
+                </p>
+                <div class="pt-1 flex justify-between items-center">
+                    <span class="text-[8px] text-slate-500">Sandbox SIM</span>
+                    <button onclick="dismissPhoneNotice()" class="text-[9px] text-brand-400 font-extrabold uppercase hover:underline">Dismiss</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 pt-12 pb-6 text-xs text-slate-400 relative z-10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-900">
+            <!-- Brand -->
+            <div class="space-y-3">
+                <a href="#" class="flex items-center gap-2">
+                    <div class="bg-brand-500 text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-screwdriver-wrench text-sm"></i>
+                    </div>
+                    <span class="text-lg font-black text-heading uppercase tracking-wider text-white">APEX<span class="text-brand-400">AUTO</span></span>
+                </a>
+                <p class="text-[11px] leading-relaxed">
+                    A professional digital solution for booking auto diagnostics, carbon tracking, andStage-1 remapping. Lock your time slot securely for free.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-slate-900 pb-1.5">Navigation</h4>
+                <ul class="space-y-1.5 text-[11px]">
+                    <li><a href="#" class="hover:text-brand-400 transition">Return to Top</a></li>
+                    <li><a href="#services" class="hover:text-brand-400 transition">Services Directory</a></li>
+                    <li><a href="#estimator" class="hover:text-brand-400 transition">Pricing Matrix</a></li>
+                    <li><a href="#automation-hub" class="hover:text-brand-400 transition">Pipeline Settings</a></li>
+                </ul>
+            </div>
+
+            <!-- Specialties -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-slate-900 pb-1.5">Specialties</h4>
+                <ul class="space-y-1.5 text-[11px]">
+                    <li><span class="hover:text-brand-400 cursor-pointer">ECU Logic Calibration</span></li>
+                    <li><span class="hover:text-brand-400 cursor-pointer">Ceramic Brake Pads</span></li>
+                    <li><span class="hover:text-brand-400 cursor-pointer">Laser Steering Tracking</span></li>
+                    <li><span class="hover:text-brand-400 cursor-pointer">Digital System Scan</span></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-[10px] uppercase tracking-widest border-b border-slate-900 pb-1.5">Corporate Info</h4>
+                <ul class="space-y-2 text-[11px]">
+                    <li class="flex items-start gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-400 mt-0.5 animate-pulse"></i>
+                        <span>104 Speed Way, Motor City</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-brand-400"></i>
+                        <span>(555) 123-4567</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-col md:flex-row justify-between items-center gap-2 text-[10px]">
+            <p>&copy; 2026 Apex Auto Care. All mechanics, automation triggers, and gateways fully simulated. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // GLOBAL WIZARD STATE
+        let currentStep = 1;
+        let selectedServiceCost = 49.95;
+        let selectedServiceTitle = "Premium Oil Change";
+        
+        // MOBILE MENU NAVIGATION TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark text-xl text-brand-400';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-xl';
+            }
+        }
+
+        // SERVICES FILTERS
+        function filterServices(category) {
+            const cards = document.querySelectorAll('.service-card');
+            const buttons = document.querySelectorAll('.service-filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.id === `filter-${category}`) {
+                    btn.className = "service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-brand-500 text-white shadow-lg shadow-brand-500/10";
+                } else {
+                    btn.className = "service-filter-btn px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase transition bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // FAQ COLLAPSE
+        function toggleFAQ(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // ESTIMATOR LOGIC
+        function calculateRealtimeEstimate() {
+            const form = document.getElementById('estimatorForm');
+            
+            const vehicleVal = form.querySelector('input[name="vehicle"]:checked').value;
+            let vehicleMultiplier = 0;
+            switch(vehicleVal) {
+                case 'sedan': vehicleMultiplier = 0; break;
+                case 'suv': vehicleMultiplier = 20; break;
+                case 'truck': vehicleMultiplier = 30; break;
+                case 'luxury': vehicleMultiplier = 50; break;
+            }
+
+            const selectEl = document.getElementById('estimatorService');
+            const serviceCost = parseFloat(selectEl.value);
+
+            let addonsCost = 0;
+            const checkboxAddons = form.querySelectorAll('input[name="addons"]:checked');
+            checkboxAddons.forEach(chk => {
+                addonsCost += parseFloat(chk.value);
+            });
+
+            const grandTotal = serviceCost + vehicleMultiplier + addonsCost;
+            
+            document.getElementById('estTotal').innerText = `$${grandTotal.toFixed(2)}`;
+            updateDemoSmsPreview(grandTotal, selectEl.options[selectEl.selectedIndex].getAttribute('data-name'));
+        }
+
+        function updateDemoSmsPreview(cost, serviceName) {
+            const text = `Apex Auto Care: Your free ${serviceName} reservation is confirmed! Estimated total is $${cost.toFixed(2)}. Pay $0.00 online today.`;
+            document.getElementById('demoSmsText').innerText = `"${text}"`;
+        }
+
+        // BOOKING REDIRECT FROM ESTIMATOR
+        function bookEstimatedServices() {
+            const form = document.getElementById('estimatorForm');
+            const selectEl = document.getElementById('estimatorService');
+            const serviceName = selectEl.options[selectEl.selectedIndex].getAttribute('data-name');
+            
+            const vehicleVal = form.querySelector('input[name="vehicle"]:checked').value;
+            let vehicleMultiplier = 0;
+            switch(vehicleVal) {
+                case 'sedan': vehicleMultiplier = 0; break;
+                case 'suv': vehicleMultiplier = 20; break;
+                case 'truck': vehicleMultiplier = 30; break;
+                case 'luxury': vehicleMultiplier = 50; break;
+            }
+
+            let addonsCost = 0;
+            const checkboxAddons = form.querySelectorAll('input[name="addons"]:checked');
+            checkboxAddons.forEach(chk => {
+                addonsCost += parseFloat(chk.value);
+            });
+
+            const combinedPrice = parseFloat(selectEl.value) + vehicleMultiplier + addonsCost;
+
+            openBookingWizard();
+            
+            document.getElementById('wizardServiceSelect').value = selectEl.value; 
+            selectedServiceCost = combinedPrice;
+            selectedServiceTitle = serviceName;
+            
+            updateWizardSelectedServiceCost();
+            updateSmsTemplatePreview();
+        }
+
+        // OPEN WIZARD
+        function openBookingWizard() {
+            const modal = document.getElementById('bookingModal');
+            const panel = document.getElementById('bookingPanel');
+
+            currentStep = 1;
+            renderStep(currentStep);
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('scale-95', 'opacity-0');
+                panel.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function startWizardWithService(name, cost) {
+            openBookingWizard();
+            
+            const selector = document.getElementById('wizardServiceSelect');
+            selector.value = cost.toFixed(2);
+            
+            selectedServiceCost = cost;
+            selectedServiceTitle = name;
+
+            updateWizardSelectedServiceCost();
+            updateSmsTemplatePreview();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            const panel = document.getElementById('bookingPanel');
+
+            panel.classList.remove('scale-100', 'opacity-100');
+            panel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('wizardForm').reset();
+                document.querySelectorAll('#timeSlotContainer button').forEach((b, idx) => {
+                    if (idx === 0) {
+                        b.className = "bg-brand-500 text-white border border-brand-500 text-[9px] py-2 rounded-lg font-bold";
+                    } else {
+                        b.className = "bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition";
+                    }
+                });
+                document.getElementById('selectedTime').value = "08:00 AM";
+            }, 300);
+        }
+
+        // WIZARD COST MANAGEMENT
+        function updateWizardSelectedServiceCost() {
+            const selector = document.getElementById('wizardServiceSelect');
+            selectedServiceTitle = selector.options[selector.selectedIndex].getAttribute('data-name');
+            selectedServiceCost = parseFloat(selector.value);
+
+            document.getElementById('confirmServiceText').innerText = selectedServiceTitle;
+            document.getElementById('confirmTotalSum').innerText = `$${selectedServiceCost.toFixed(2)}`;
+        }
+
+        // TIME SLOT PICKER
+        function selectTimeSlot(time, element) {
+            document.querySelectorAll('#timeSlotContainer button').forEach(btn => {
+                btn.className = "bg-slate-950 border border-slate-850 text-[9px] py-2 rounded-lg text-slate-300 font-bold hover:border-brand-500 transition";
+            });
+            element.className = "bg-brand-500 text-white border border-brand-500 text-[9px] py-2 rounded-lg font-bold";
+            document.getElementById('selectedTime').value = time;
+            updateSmsTemplatePreview();
+        }
+
+        // REALTIME MESSAGE GENERATOR
+        function updateSmsTemplatePreview() {
+            const name = document.getElementById('ownerName').value || "Guest";
+            const date = document.getElementById('wizardDate').value || "selected-date";
+            const time = document.getElementById('selectedTime').value || "selected-time";
+
+            const previewText = `Apex Auto: Hi ${name}, your free reservation for ${selectedServiceTitle} is locked on ${date} @ ${time}. Zero fees online!`;
+            document.getElementById('wizardSmsPreviewText').innerText = `"${previewText}"`;
+        }
+
+        function toggleWizardSmsPreviewDisplay() {
+            const optIn = document.getElementById('wizardSmsOptIn').checked;
+            const previewBox = document.getElementById('wizardSmsPreviewBox');
+            previewBox.style.display = optIn ? 'block' : 'none';
+            updateSmsTemplatePreview();
+        }
+
+        // WIZARD FLOW CONTROL (Step validations & complete)
+        function navigateWizard(direction) {
+            if (direction === 1) {
+                if (currentStep === 1) {
+                    if (!document.getElementById('ownerName').value || !document.getElementById('ownerPhone').value || !document.getElementById('ownerWhatsApp').value || !document.getElementById('vehicleDesc').value) {
+                        displayStatusMessage("Please fill in all owner, vehicle, and WhatsApp details.", "warning");
+                        return;
+                    }
+                }
+                if (currentStep === 2) {
+                    if (!document.getElementById('wizardDate').value || !document.getElementById('selectedTime').value) {
+                        displayStatusMessage("Please pick a check-in date and reserve a valid time slot.", "warning");
+                        return;
+                    }
+                }
+                if (currentStep === 3) {
+                    // Completes cleanly instantly, skipping all transactions!
+                    completeSimulatedBooking();
+                }
+            }
+
+            currentStep += direction;
+            renderStep(currentStep);
+        }
+
+        function renderStep(step) {
+            document.getElementById('wizardStep1').classList.add('hidden');
+            document.getElementById('wizardStep2').classList.add('hidden');
+            document.getElementById('wizardStep3').classList.add('hidden');
+            document.getElementById('wizardStep4').classList.add('hidden');
+
+            document.getElementById(`wizardStep${step}`).classList.remove('hidden');
+
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const closeFinalBtn = document.getElementById('closeFinalBtn');
+
+            if (step === 1) {
+                prevBtn.classList.add('invisible');
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerText = "Continue to Schedule";
+                closeFinalBtn.classList.add('hidden');
+            } else if (step === 2) {
+                prevBtn.classList.remove('invisible');
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerText = "Proceed to Review";
+                closeFinalBtn.classList.add('hidden');
+            } else if (step === 3) {
+                prevBtn.classList.remove('invisible');
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerText = "Confirm Free Booking";
+                closeFinalBtn.classList.add('hidden');
+            } else if (step === 4) {
+                prevBtn.classList.add('invisible');
+                nextBtn.classList.add('hidden');
+                closeFinalBtn.classList.remove('hidden');
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                const badge = document.getElementById(`stepBadge${i}`);
+                const label = document.getElementById(`stepLabel${i}`);
+
+                if (i === step) {
+                    badge.className = "h-4.5 w-4.5 rounded-full bg-brand-500 text-white font-bold flex items-center justify-center text-[9px]";
+                    label.className = "font-bold text-white";
+                } else if (i < step) {
+                    badge.className = "h-4.5 w-4.5 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[9px]";
+                    label.className = "font-medium text-slate-400";
+                    badge.innerHTML = '<i class="fa-solid fa-check text-[7px]"></i>';
+                } else {
+                    badge.className = "h-4.5 w-4.5 rounded-full bg-slate-800 text-slate-400 font-bold flex items-center justify-center text-[9px]";
+                    label.className = "font-normal text-slate-500";
+                    badge.innerText = i;
+                }
+            }
+        }
+
+        // COMPLETE BOOKING LOGIC
+        function completeSimulatedBooking() {
+            const name = document.getElementById('ownerName').value;
+            const phone = document.getElementById('ownerPhone').value;
+            const whatsAppNumber = document.getElementById('ownerWhatsApp').value;
+            const vehicle = document.getElementById('vehicleDesc').value;
+            const bay = document.getElementById('wizardBay').value;
+            const date = document.getElementById('wizardDate').value;
+            const time = document.getElementById('selectedTime').value;
+            const isSmsActive = document.getElementById('wizardSmsOptIn').checked;
+
+            const txnId = `REF-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            document.getElementById('receiptName').innerText = name;
+            document.getElementById('receiptBay').innerText = bay;
+            document.getElementById('receiptSchedule').innerText = `${date} @ ${time}`;
+            document.getElementById('receiptTxId').innerText = txnId;
+
+            logToAutomationConsole(name, phone, whatsAppNumber, vehicle, bay, date, time, selectedServiceTitle, selectedServiceCost, txnId, isSmsActive);
+
+            if (isSmsActive && document.getElementById('smsToggle').checked) {
+                setTimeout(() => {
+                    triggerSimulatedSmsNotice(name, date, time);
+                }, 1000);
+            }
+        }
+
+        // WHATSAPP REDIRECT BLUEPRINT ENGINE
+        function sendBookingToWhatsApp() {
+            const name = document.getElementById('ownerName').value || "Guest";
+            const whatsAppNoRaw = document.getElementById('ownerWhatsApp').value || "";
+            const vehicle = document.getElementById('vehicleDesc').value || "Unspecified Car";
+            const bay = document.getElementById('wizardBay').value;
+            const date = document.getElementById('wizardDate').value;
+            const time = document.getElementById('selectedTime').value;
+            const total = selectedServiceCost.toFixed(2);
+
+            const cleanedNumber = whatsAppNoRaw.replace(/\D/g, '');
+
+            const messageText = `🏁 *APEX AUTO CARE SERVICE CONFIRMATION* 🏁\n\n` +
+                                `👤 *Owner Name:* ${name}\n` +
+                                `🚗 *Vehicle Details:* ${vehicle}\n` +
+                                `🛠️ *Booked Service:* ${selectedServiceTitle}\n` +
+                                `📅 *Check-In Schedule:* ${date} @ ${time}\n` +
+                                `🔑 *Assigned Station:* ${bay}\n\n` +
+                                `💵 *Estimated Price:* $${total}\n` +
+                                `💳 *Online Payment:* $0.00 (Pay In-Person)\n\n` +
+                                `_Thank you for choosing Apex Auto! Your scheduling has been locked._`;
+
+            const encodedMsg = encodeURIComponent(messageText);
+            const waUrl = `https://api.whatsapp.com/send?phone=${cleanedNumber}&text=${encodedMsg}`;
+
+            window.open(waUrl, '_blank');
+        }
+
+        // TERMINAL CONSOLE LOGGER
+        function logToAutomationConsole(name, phone, whatsApp, vehicle, bay, date, time, serviceName, totalCost, txId, isSmsActive) {
+            const consoleBox = document.getElementById('consoleOutput');
+            const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+            const isZapierOn = document.getElementById('zapierToggle').checked;
+            const isCalendarOn = document.getElementById('calendarToggle').checked;
+            const isSmsGatewayOn = document.getElementById('smsToggle').checked;
+
+            let logHtml = `<div class="pt-2 border-t border-slate-900">
+                <span class="text-slate-500">[${timestamp}]</span> <span class="text-brand-300 font-bold">EVENT:</span> appointment_created_hook<br>
+                <span class="text-slate-500">[${timestamp}]</span> <span class="text-slate-400">Processing payload metrics...</span>
+            </div>`;
+
+            const payloadObj = {
+                event: "booking_confirmed",
+                timestamp: timestamp,
+                booking_reference: txId,
+                billing: {
+                    total_due: parseFloat(totalCost),
+                    online_charged: 0.00,
+                    payment_terms: "post_service_in_person"
+                },
+                client: {
+                    name: name,
+                    phone: phone,
+                    whatsApp: whatsApp,
+                    vehicle_profile: vehicle
+                },
+                schedule_details: {
+                    service: serviceName,
+                    station: bay,
+                    target_time: `${date} ${time}`
+                },
+                integration_states: {
+                    zapier_notified: isZapierOn,
+                    calendar_reserved: isCalendarOn,
+                    carrier_sms_sent: (isSmsActive && isSmsGatewayOn)
+                }
+            };
+
+            logHtml += `<div class="bg-slate-900 p-3 rounded-lg border border-slate-850 text-[9px] text-sky-400 font-mono mt-1 whitespace-pre">` + JSON.stringify(payloadObj, null, 2) + `</div>`;
+
+            if (isZapierOn) {
+                logHtml += `<span class="text-slate-500">[${timestamp}]</span> <span class="text-emerald-400 font-bold">API-SYNC:</span> JSON metrics compiled and queued.<br>`;
+            }
+            if (isCalendarOn) {
+                logHtml += `<span class="text-slate-500">[${timestamp}]</span> <span class="text-emerald-400 font-bold">GCAL-API:</span> Scheduled ${bay} for ${time}.<br>`;
+            }
+            if (isSmsActive && isSmsGatewayOn) {
+                logHtml += `<span class="text-slate-500">[${timestamp}]</span> <span class="text-emerald-400 font-bold">SMS-CARRIER:</span> Triggered Carrier response 201.<br>`;
+            }
+
+            consoleBox.innerHTML += logHtml;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+
+            document.getElementById('latestActionText').innerText = "Payload Handled";
+        }
+
+        function clearConsoleLog() {
+            document.getElementById('consoleOutput').innerHTML = `<div><span class="text-slate-500">[Terminal Reset]</span> Awaiting next booking event...</div>`;
+            document.getElementById('latestActionText').innerText = "Ready";
+        }
+
+        // SIMULATED SMS POPUPS
+        function triggerSimulatedSmsNotice(name, date, time) {
+            const body = `Apex Auto Care: Hi ${name}, your free reservation for ${selectedServiceTitle} is confirmed on ${date} @ ${time}. Zero fees online. See you soon!`;
+            document.getElementById('incomingSmsBody').innerText = `"${body}"`;
+
+            const phonePanel = document.getElementById('phoneNotification');
+            phonePanel.classList.remove('hidden');
+            setTimeout(() => {
+                phonePanel.classList.remove('translate-y-4', 'opacity-0');
+                phonePanel.classList.add('translate-y-0', 'opacity-100');
+                playSubtleSmsBeep();
+            }, 100);
+        }
+
+        function dismissPhoneNotice() {
+            const phonePanel = document.getElementById('phoneNotification');
+            phonePanel.classList.remove('translate-y-0', 'opacity-100');
+            phonePanel.classList.add('translate-y-4', 'opacity-0');
+            setTimeout(() => {
+                phonePanel.classList.add('hidden');
+            }, 300);
+        }
+
+        // WEBHOOK ENDPOINT PINGS
+        function testWebhookEndpoint() {
+            const url = document.getElementById('webhookUrlInput').value;
+            const consoleBox = document.getElementById('consoleOutput');
+            const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+            let logHtml = `<div class="pt-2 border-t border-slate-900">
+                <span class="text-slate-500">[${timestamp}]</span> <span class="text-brand-300 font-bold">TEST PACKET:</span> Handshaking to endpoint ${url}...<br>
+                <span class="text-slate-500">[${timestamp}]</span> <span class="text-emerald-400 font-bold">PING SUCCESS:</span> Connection verified. Server returned 200 OK.
+            </div>`;
+
+            consoleBox.innerHTML += logHtml;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+
+            const successNotice = document.getElementById('successNotice');
+            successNotice.classList.remove('hidden');
+            setTimeout(() => {
+                successNotice.classList.remove('translate-y-4', 'opacity-0');
+                successNotice.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            setTimeout(() => {
+                dismissSuccessNotice();
+            }, 5000);
+        }
+
+        function dismissSuccessNotice() {
+            const successNotice = document.getElementById('successNotice');
+            successNotice.classList.remove('translate-y-0', 'opacity-100');
+            successNotice.classList.add('translate-y-4', 'opacity-0');
+            setTimeout(() => {
+                successNotice.classList.add('hidden');
+            }, 300);
+        }
+
+        function displayStatusMessage(msg, type) {
+            const successNotice = document.getElementById('successNotice');
+            const titleEl = successNotice.querySelector('h4');
+            const bodyEl = successNotice.querySelector('p');
+
+            titleEl.innerText = "Booking Alert";
+            titleEl.className = "text-xs font-bold text-sky-400";
+            bodyEl.innerText = msg;
+
+            successNotice.classList.remove('hidden');
+            setTimeout(() => {
+                successNotice.classList.remove('translate-y-4', 'opacity-0');
+                successNotice.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            setTimeout(() => {
+                dismissSuccessNotice();
+            }, 4000);
+        }
+
+        // SMS BEEP AUDIO
+        function playSubtleSmsBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.15);
+            } catch(e) {}
+        }
+
+        // INITIAL WINDOW ONLOAD SETUP
+        window.onload = function() {
+            calculateRealtimeEstimate();
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('wizardDate').value = today;
+            updateSmsTemplatePreview();
+        }
+    </script>
+</body>
+</html>
